@@ -755,11 +755,8 @@ function reset(): void {
   margin: 0 0 6px;
   font-size: 26px;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-grad-end));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.3px;
+  color: var(--text-1);
 }
 .page-header p {
   margin: 0;

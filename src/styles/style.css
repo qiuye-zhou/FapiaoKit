@@ -3,119 +3,120 @@
    主题通过 <html data-theme="light|dark"> 切换，见 useTheme.ts
    ============================================================ */
 :root {
-  /* 背景 */
-  --bg-page: #f3f5fa;
+  /* 背景（Apple 灰阶：systemGray6 / white） */
+  --bg-page: #f5f5f7;
   --bg-card: #ffffff;
-  --bg-subtle: #eef1f6;
-  --bg-hover: #f0f4ff;
+  --bg-subtle: #f2f2f7;
+  --bg-hover: #f2f2f7;
 
-  /* 文字 */
-  --text-1: #2c3e50;
-  --text-2: #5a6c7d;
-  --text-3: #8492a6;
+  /* 文字（Apple label / secondaryLabel / tertiaryLabel） */
+  --text-1: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #8e8e93;
 
-  /* 边框 */
-  --border: #d0d7e2;
-  --border-soft: #e4e9f2;
-  --border-softer: #eef1f6;
+  /* 边框（Apple separator） */
+  --border: #d2d2d7;
+  --border-soft: #e5e5ea;
+  --border-softer: #f0f0f5;
 
-  /* 主色 */
-  --primary: #4f6ef7;
-  --primary-hover: #3d5bef;
-  --primary-deep: #3b55d9;
-  --primary-soft: #eef2ff;
-  --primary-soft-text: #3b55d9;
-  --primary-grad-end: #7c5cff;
+  /* 主色（Apple systemBlue） */
+  --primary: #0071e3;
+  --primary-hover: #0077ed;
+  --primary-deep: #0058b0;
+  --primary-soft: #e8f2ff;
+  --primary-soft-text: #0066cc;
+  --primary-grad-end: #5e5ce6;
 
-  /* 状态 */
-  --warn-bg: #fffbe8;
-  --warn-soft-bg: #fff4e0;
-  --warn-text: #c2841a;
-  --error: #d32f2f;
-  --success-bg: #f6fbf6;
-  --success-border: #a5d6a7;
-  --success-text: #2e7d32;
+  /* 状态（Apple system 色系） */
+  --warn-bg: #fff8e7;
+  --warn-soft-bg: #fff3d6;
+  --warn-text: #b25000;
+  --error: #d70015;
+  --success-bg: #f2fbf4;
+  --success-border: #c3e8ca;
+  --success-text: #248a3d;
 
-  /* 类型标签 */
-  --tag-bg: #eef1f6;
-  --tag-text: #546e7a;
-  --tag-railway-bg: #e3f2fd;
-  --tag-railway-text: #1565c0;
-  --tag-flight-bg: #f3e5f5;
-  --tag-flight-text: #6a1b9a;
-  --tag-hotel-bg: #e8f5e9;
-  --tag-hotel-text: #2e7d32;
-  --tag-taxi-bg: #fff3e0;
-  --tag-taxi-text: #e65100;
-  --tag-toll-bg: #e0f7fa;
-  --tag-toll-text: #00695c;
-  --tag-express-bg: #fce4ec;
-  --tag-express-text: #ad1457;
+  /* 类型标签（Apple system 色系） */
+  --tag-bg: #f2f2f7;
+  --tag-text: #48484a;
+  --tag-railway-bg: #e5f1ff;
+  --tag-railway-text: #0071e3;
+  --tag-flight-bg: #f5edff;
+  --tag-flight-text: #8944ab;
+  --tag-hotel-bg: #e8f8ec;
+  --tag-hotel-text: #248a3d;
+  --tag-taxi-bg: #fff2e0;
+  --tag-taxi-text: #b25000;
+  --tag-toll-bg: #e3f7fa;
+  --tag-toll-text: #087990;
+  --tag-express-bg: #ffe9ef;
+  --tag-express-text: #c9184a;
 
   /* 阴影 */
-  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08);
-  --shadow-card-hover: 0 4px 16px rgba(30, 50, 90, 0.12);
-  --shadow-pop: 0 12px 40px rgba(30, 50, 90, 0.3);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.08);
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.16);
 
   /* 滚动条 */
-  --scrollbar-track: #f1f1f1;
-  --scrollbar-thumb: #c1c1c1;
-  --scrollbar-thumb-hover: #a8a8a8;
+  --scrollbar-track: #f5f5f7;
+  --scrollbar-thumb: #c7c7cc;
+  --scrollbar-thumb-hover: #aeaeb2;
 
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg-page: #14171d;
-  --bg-card: #1e222b;
-  --bg-subtle: #262b36;
-  --bg-hover: #2a3040;
+  /* Apple 深色灰阶：black / systemGray6 / systemGray5 */
+  --bg-page: #000000;
+  --bg-card: #1c1c1e;
+  --bg-subtle: #2c2c2e;
+  --bg-hover: #2c2c2e;
 
-  --text-1: #e6e9f0;
-  --text-2: #a9b2c3;
-  --text-3: #7d8698;
+  --text-1: #f5f5f7;
+  --text-2: #aeaeb2;
+  --text-3: #8e8e93;
 
-  --border: #3a4150;
-  --border-soft: #303644;
-  --border-softer: #2a2f3b;
+  --border: #38383a;
+  --border-soft: #2c2c2e;
+  --border-softer: #242426;
 
-  --primary: #6b85ff;
-  --primary-hover: #8ba0ff;
-  --primary-deep: #9db1ff;
-  --primary-soft: rgba(107, 133, 255, 0.16);
-  --primary-soft-text: #9db1ff;
-  --primary-grad-end: #a78bfa;
+  --primary: #0a84ff;
+  --primary-hover: #409cff;
+  --primary-deep: #64b5ff;
+  --primary-soft: rgba(10, 132, 255, 0.16);
+  --primary-soft-text: #64b5ff;
+  --primary-grad-end: #5e5ce6;
 
-  --warn-bg: rgba(255, 200, 90, 0.1);
-  --warn-soft-bg: rgba(255, 200, 90, 0.14);
-  --warn-text: #e0b45c;
-  --error: #ff6b6b;
-  --success-bg: rgba(90, 200, 130, 0.08);
-  --success-border: rgba(120, 210, 150, 0.35);
-  --success-text: #7fd6a4;
+  --warn-bg: rgba(255, 214, 10, 0.1);
+  --warn-soft-bg: rgba(255, 214, 10, 0.14);
+  --warn-text: #ffd60a;
+  --error: #ff453a;
+  --success-bg: rgba(48, 209, 88, 0.08);
+  --success-border: rgba(48, 209, 88, 0.35);
+  --success-text: #30d158;
 
-  --tag-bg: #2a2f3b;
-  --tag-text: #9aa4b5;
-  --tag-railway-bg: rgba(66, 165, 245, 0.18);
-  --tag-railway-text: #64b5f6;
-  --tag-flight-bg: rgba(186, 104, 200, 0.18);
-  --tag-flight-text: #ce93d8;
-  --tag-hotel-bg: rgba(102, 187, 106, 0.18);
-  --tag-hotel-text: #81c784;
-  --tag-taxi-bg: rgba(255, 167, 38, 0.18);
-  --tag-taxi-text: #ffb74d;
-  --tag-toll-bg: rgba(77, 208, 225, 0.16);
-  --tag-toll-text: #4dd0e1;
-  --tag-express-bg: rgba(240, 98, 146, 0.18);
-  --tag-express-text: #f48fb1;
+  --tag-bg: #2c2c2e;
+  --tag-text: #aeaeb2;
+  --tag-railway-bg: rgba(10, 132, 255, 0.18);
+  --tag-railway-text: #64b5ff;
+  --tag-flight-bg: rgba(191, 90, 242, 0.18);
+  --tag-flight-text: #bf5af2;
+  --tag-hotel-bg: rgba(48, 209, 88, 0.16);
+  --tag-hotel-text: #30d158;
+  --tag-taxi-bg: rgba(255, 159, 10, 0.18);
+  --tag-taxi-text: #ff9f0a;
+  --tag-toll-bg: rgba(64, 200, 224, 0.16);
+  --tag-toll-text: #40c8e0;
+  --tag-express-bg: rgba(255, 55, 95, 0.18);
+  --tag-express-text: #ff6482;
 
-  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.4);
-  --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.5);
-  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.7);
 
-  --scrollbar-track: #1e222b;
-  --scrollbar-thumb: #3a4150;
-  --scrollbar-thumb-hover: #4a5365;
+  --scrollbar-track: #1c1c1e;
+  --scrollbar-thumb: #48484a;
+  --scrollbar-thumb-hover: #636366;
 
   color-scheme: dark;
 }
