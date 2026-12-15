@@ -7,7 +7,11 @@
   --bg-page: #f5f5f7;
   --bg-card: #ffffff;
   --bg-subtle: #f2f2f7;
-  --bg-hover: #f2f2f7;
+  --bg-hover: #ededf0;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-glass-strong: rgba(255, 255, 255, 0.9);
+  --segment-active-bg: #ffffff;
+  --switch-track: #e3e3e8;
 
   /* 文字（Apple label / secondaryLabel / tertiaryLabel） */
   --text-1: #1d1d1f;
@@ -70,7 +74,11 @@
   --bg-page: #000000;
   --bg-card: #1c1c1e;
   --bg-subtle: #2c2c2e;
-  --bg-hover: #2c2c2e;
+  --bg-hover: #3a3a3c;
+  --bg-glass: rgba(22, 22, 24, 0.78);
+  --bg-glass-strong: rgba(30, 30, 32, 0.9);
+  --segment-active-bg: #636366;
+  --switch-track: #39393d;
 
   --text-1: #f5f5f7;
   --text-2: #aeaeb2;
@@ -202,7 +210,7 @@ textarea {
   font-family: inherit;
   font-size: inherit;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 0.5rem;
   background: var(--bg-card);
   color: var(--text-1);
@@ -226,8 +234,10 @@ input:disabled {
 input[type='checkbox'] {
   accent-color: var(--primary);
 }
-input[type='number']::-webkit-inner-spin-button {
-  opacity: 0.4;
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 /* 加载动画 */

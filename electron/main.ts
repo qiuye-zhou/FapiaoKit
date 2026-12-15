@@ -50,7 +50,7 @@ function createWindow(): void {
     show: false, // 先不显示，等加载完成后再显示
     titleBarStyle: 'default',
     // 与页面背景一致，避免启动白闪（主题变化时由 theme:setMode 更新）
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#14171d' : '#f3f5fa',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#000000' : '#f5f5f7',
   })
 
   // 加载应用
@@ -353,7 +353,7 @@ ipcMain.handle('theme:setMode', (_event, mode: 'light' | 'dark' | 'system') => {
   nativeTheme.themeSource = mode
   const dark =
     mode === 'dark' || (mode === 'system' && nativeTheme.shouldUseDarkColors)
-  mainWindow?.setBackgroundColor(dark ? '#14171d' : '#f3f5fa')
+  mainWindow?.setBackgroundColor(dark ? '#000000' : '#f5f5f7')
 })
 
 // ================= FapiaoKit 发票整理 IPC =================

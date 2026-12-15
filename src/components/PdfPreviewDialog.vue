@@ -170,7 +170,23 @@ onBeforeUnmount(() => document.removeEventListener('click', hideMenu))
 <template>
   <div class="pdf-preview" :style="{ left: `${pos.x}px`, top: `${pos.y}px` }">
     <header class="drag-bar" @mousedown="startDrag">
-      <span class="title">📄 PDF 预览</span>
+      <span class="title">
+        <svg
+          viewBox="0 0 24 24"
+          width="14"
+          height="14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 2.75h8L18.25 7v14.25H6z" />
+          <path d="M14 2.75V7h4.25M8.8 12h6.4M8.8 15.5h6.4M8.8 19h3.6" />
+        </svg>
+        PDF 预览
+      </span>
       <div class="file-tabs">
         <button
           v-for="(f, i) in filePaths"
@@ -189,24 +205,49 @@ onBeforeUnmount(() => document.removeEventListener('click', hideMenu))
         @mousedown.stop
         @click="emit('close')"
       >
-        ✕
+        <svg
+          viewBox="0 0 24 24"
+          width="14"
+          height="14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
       </button>
     </header>
 
     <div class="toolbar">
-      <button :disabled="pageNum <= 1" @click="pageNum--">‹ 上一页</button>
-      <span class="page-no">{{ pageNum }} / {{ pageCount }}</span>
-      <button :disabled="pageNum >= pageCount" @click="pageNum++">
-        下一页 ›
-      </button>
-      <span class="sep"></span>
-      <button @click="scale = Math.max(0.6, +(scale - 0.2).toFixed(1))">
-        －
-      </button>
-      <span class="page-no">{{ Math.round(scale * 100) }}%</span>
-      <button @click="scale = Math.min(3, +(scale + 0.2).toFixed(1))">
-        ＋
-      </button>
+      <div class="seg">
+        <button :disabled="pageNum <= 1" title="上一页" @click="pageNum--">
+          ‹
+        </button>
+        <span class="page-no">{{ pageNum }} / {{ pageCount }}</span>
+        <button
+          :disabled="pageNum >= pageCount"
+          title="下一页"
+          @click="pageNum++"
+        >
+          ›
+        </button>
+      </div>
+      <div class="seg">
+        <button
+          title="缩小"
+          @click="scale = Math.max(0.6, +(scale - 0.2).toFixed(1))"
+        >
+          －
+        </button>
+        <span class="page-no">{{ Math.round(scale * 100) }}%</span>
+        <button
+          title="放大"
+          @click="scale = Math.min(3, +(scale + 0.2).toFixed(1))"
+        >
+          ＋
+        </button>
+      </div>
       <span v-if="!hasText && !loading" class="no-text"
         >此 PDF 无文本层（扫描件），请对照图片手动填写</span
       >
@@ -251,104 +292,143 @@ onBeforeUnmount(() => document.removeEventListener('click', hideMenu))
   background: var(--bg-card);
   color: var(--text-1);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 14px;
   box-shadow: var(--shadow-pop);
   overflow: hidden;
 }
 
+/* 顶部拖拽栏：与应用工具栏同一套中性色 */
 .drag-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
-  color: #fff;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-1);
   cursor: move;
   user-select: none;
 }
 .drag-bar .title {
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
 }
 .file-tabs {
   flex: 1;
   display: flex;
-  gap: 6px;
+  gap: 4px;
   overflow-x: auto;
 }
 .file-tabs button {
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  background: transparent;
-  color: #fff;
-  border-radius: 5px;
-  padding: 3px 8px;
-  font-size: 12px;
+  border: 1px solid transparent;
+  background: var(--bg-subtle);
+  color: var(--text-2);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 11.5px;
   max-width: 220px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.file-tabs button:hover {
+  color: var(--text-1);
+  background: var(--bg-hover);
 }
 .file-tabs button.active {
-  background: #fff;
-  color: var(--primary-deep);
+  background: var(--primary-soft);
+  color: var(--primary-soft-text);
+  font-weight: 500;
 }
 .close-btn {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: none;
+  border-radius: 50%;
   background: transparent;
-  color: #fff;
-  font-size: 16px;
+  color: var(--text-2);
   cursor: pointer;
-  padding: 2px 6px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.close-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-1);
 }
 
 .toolbar {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border-soft);
+  background: var(--bg-card);
   font-size: 12px;
 }
-.toolbar button {
-  border: 1px solid var(--border);
-  background: var(--bg-card);
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+}
+.seg button {
+  min-width: 24px;
+  height: 22px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
   color: var(--text-1);
-  border-radius: 5px;
-  padding: 3px 8px;
+  font-size: 13px;
+  line-height: 1;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
-.toolbar button:hover:not(:disabled) {
-  border-color: var(--primary);
-  color: var(--primary);
+.seg button:hover:not(:disabled) {
+  background: var(--bg-card);
 }
-.toolbar button:disabled {
-  opacity: 0.4;
+.seg button:disabled {
+  opacity: 0.35;
   cursor: default;
 }
 .page-no {
-  min-width: 52px;
+  min-width: 54px;
   text-align: center;
-}
-.sep {
-  flex: 0 0 1px;
-  height: 16px;
-  background: var(--border);
-  margin: 0 4px;
+  font-size: 12px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
 }
 .no-text {
   margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 6px;
   color: var(--warn-text);
   background: var(--warn-soft-bg);
-  border-radius: 4px;
-  padding: 2px 8px;
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .body {
   flex: 1;
   overflow: auto;
   background: var(--bg-subtle);
-  padding: 12px;
+  padding: 14px;
 }
 .page-wrap {
   position: relative;
@@ -356,7 +436,7 @@ onBeforeUnmount(() => document.removeEventListener('click', hideMenu))
   width: fit-content;
   /* PDF 页本身是票据图像，任何主题下都保持白底 */
   background: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 }
 .page-wrap canvas {
   display: block;
@@ -389,15 +469,17 @@ onBeforeUnmount(() => document.removeEventListener('click', hideMenu))
   text-align: center;
   color: var(--text-3);
   padding: 40px 0;
+  font-size: 12.5px;
 }
 .hint.error {
   color: var(--error);
 }
 
 footer {
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: 8px 12px;
+  font-size: 11.5px;
   color: var(--text-3);
+  background: var(--bg-card);
   border-top: 1px solid var(--border-soft);
   white-space: nowrap;
   overflow: hidden;
@@ -409,15 +491,15 @@ footer {
   z-index: 1100;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   box-shadow: var(--shadow-pop);
-  padding: 6px;
+  padding: 5px;
   min-width: 180px;
 }
 .menu-tip {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-3);
-  padding: 4px 8px;
+  padding: 5px 9px;
   max-width: 260px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -433,8 +515,8 @@ footer {
   background: transparent;
   color: var(--text-1);
   padding: 7px 10px;
-  border-radius: 5px;
-  font-size: 13px;
+  border-radius: 6px;
+  font-size: 12.5px;
   cursor: pointer;
 }
 .fill-menu button:hover {

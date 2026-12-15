@@ -13,77 +13,88 @@ const goBack = () => {
 </script>
 
 <template>
-  <div class="not-found-container">
-    <div class="not-found-content">
-      <h1 class="error-code">404</h1>
-      <h2 class="error-title">页面未找到</h2>
-      <p class="error-description">抱歉，您访问的页面不存在或已被移除</p>
-      <div class="error-actions">
-        <button @click="goBack">返回</button>
-        <button @click="goHome">首页</button>
+  <div class="not-found">
+    <div class="panel">
+      <span class="code">404</span>
+      <h1>页面未找到</h1>
+      <p>抱歉，您访问的页面不存在或已被移除。</p>
+      <div class="actions">
+        <button class="btn" @click="goBack">返回</button>
+        <button class="btn primary" @click="goHome">回到首页</button>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.not-found-container {
+.not-found {
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100vh;
-  background-color: var(--bg-page);
-
-  .not-found-content {
-    text-align: center;
-    padding: 30px;
-
-    .error-code {
-      font-size: 72px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 20px;
-    }
-
-    .error-title {
-      font-size: 24px;
-      color: var(--text-1);
-      margin-bottom: 15px;
-    }
-
-    .error-description {
-      font-size: 16px;
-      color: var(--text-2);
-      margin-bottom: 30px;
-    }
-
-    .error-actions {
-      button {
-        margin: 0 10px;
-        border: 1px solid var(--border);
-        background: var(--bg-card);
-        color: var(--text-1);
-        border-radius: 6px;
-        padding: 8px 18px;
-      }
-
-      button:hover {
-        border-color: var(--primary);
-        color: var(--primary);
-      }
-    }
-  }
+  padding: 24px;
+  background: var(--bg-page);
 }
-
-@media (max-width: 768px) {
-  .not-found-container {
-    flex-direction: column;
-
-    .not-found-content {
-      .error-code {
-        font-size: 48px;
-      }
-    }
-  }
+.panel {
+  width: 100%;
+  max-width: 380px;
+  padding: 40px 32px;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-softer);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+}
+.code {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+p {
+  margin: 0 0 24px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.btn {
+  height: 34px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-card);
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+.btn:hover {
+  background: var(--bg-subtle);
+}
+.btn.primary {
+  border-color: transparent;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+.btn.primary:hover {
+  background: var(--primary-hover);
 }
 </style>
